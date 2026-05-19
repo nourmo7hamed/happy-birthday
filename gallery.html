@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Happy Birthday </title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px;
+      perspective: 1200px;
+    }
+
+    /* main 3D scene container */
+    .scene {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    /* Birthday heading with neon animation */
+    .birthday-heading {
+      text-align: center;
+      z-index: 10;
+      transform-style: preserve-3d;
+    }
+
+    .title {
+      font-size: clamp(3rem, 10vw, 5rem);
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #fff;
+      text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff4da6, 0 0 40px #ff0099, 0 0 80px #ff0099;
+      animation: titlePulse 2s infinite alternate, floatText 3s ease-in-out infinite;
+      margin-bottom: 0.5rem;
+      transform: translateZ(30px);
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      color: #ffd9e8;
+      text-shadow: 0 0 8px #ff99cc;
+      letter-spacing: 2px;
+      animation: subtitleGlow 1.5s infinite alternate;
+    }
+
+    @keyframes titlePulse {
+      0% { text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff4da6, 0 0 40px #ff0099; }
+      100% { text-shadow: 0 0 20px #ff99cc, 0 0 40px #ff66b2, 0 0 80px #ff1493, 0 0 120px #ff1493; }
+    }
+
+    @keyframes floatText {
+      0% { transform: translateZ(30px) translateY(0px); }
+      50% { transform: translateZ(45px) translateY(-8px); }
+      100% { transform: translateZ(30px) translateY(0px); }
+    }
+
+    @keyframes subtitleGlow {
+      from { opacity: 0.8; text-shadow: 0 0 5px #ffb6c1; }
+      to { opacity: 1; text-shadow: 0 0 15px #ff69b4, 0 0 25px #ff1493; }
+    }
+
+    /* 3D photo gallery container */
+    .gallery-3d {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      transform-style: preserve-3d;
+      transform: rotateX(5deg);
+      margin: 30px 0;
+    }
+
+    /* Photo card with 3D rotation and hover effect */
+    .photo-card {
+      width: 220px;
+      height: 280px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 20, 147, 0.5);
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      animation: cardEntrance 0.8s ease-out backwards, floating 4s infinite alternate ease-in-out;
+    }
+
+    /* Different animation delays for cards */
+    .photo-card:nth-child(1) { animation-delay: 0.1s, 0s; }
+    .photo-card:nth-child(2) { animation-delay: 0.2s, 0.2s; }
+    .photo-card:nth-child(3) { animation-delay: 0.3s, 0.4s; }
+    .photo-card:nth-child(4) { animation-delay: 0.4s, 0.1s; }
+
+    @keyframes cardEntrance {
+      0% {
+        opacity: 0;
+        transform: translateZ(-100px) rotateY(30deg) scale(0.7);
+      }
+      100% {
+        opacity: 1;
+        transform: translateZ(0) rotateY(0deg) scale(1);
+      }
+    }
+
+    @keyframes floating {
+      0% { transform: translateZ(20px) translateY(0px); }
+      100% { transform: translateZ(45px) translateY(-15px); }
+    }
+
+    .photo-card:hover {
+      transform: rotateY(15deg) rotateX(5deg) scale(1.08) translateZ(60px);
+      box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), 0 0 35px rgba(255, 20, 147, 0.9);
+      z-index: 20;
+      animation-play-state: paused;
+    }
+
+    /* Image container inside card */
+    .card-image {
+      width: 100%;
+      height: 75%;
+      object-fit: cover;
+      border-radius: 25px 25px 0 0;
+      display: block;
+      transition: transform 0.4s;
+      transform: translateZ(15px);
+    }
+
+    .photo-card:hover .card-image {
+      transform: translateZ(30px) scale(1.02);
+    }
+
+    /* Caption with 3D effect */
+    .caption {
+      width: 100%;
+      height: 25%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 240, 245, 0.2);
+      backdrop-filter: blur(10px);
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px black;
+      border-radius: 0 0 25px 25px;
+      transform: translateZ(10px);
+      transition: 0.3s;
+    }
+
+    .photo-card:hover .caption {
+      background: rgba(255, 105, 180, 0.5);
+      text-shadow: 0 0 15px white;
+    }
+
+    /* Floating balloons and confetti decorations */
+    .decorations {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      font-size: 3rem;
+      color: #ff4d6d;
+      animation: rise 8s infinite ease-in;
+      opacity: 0.7;
+      text-shadow: 0 0 15px #ff0000;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #f9f93f;
+      top: -20px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Button for surprise effect */
+    .surprise-btn {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      color: white;
+      padding: 15px 35px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.4s;
+      transform-style: preserve-3d;
+      transform: translateZ(20px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 25px #ff4da6;
+      letter-spacing: 2px;
+      margin-top: 20px;
+      animation: floatBtn 2.5s infinite alternate;
+    }
+
+    @keyframes floatBtn {
+      0% { transform: translateZ(20px) translateY(0); }
+      100% { transform: translateZ(45px) translateY(-8px); }
+    }
+
+    .surprise-btn:hover {
+      background: rgba(255, 20, 147, 0.5);
+      box-shadow: 0 20px 45px #ff1493, 0 0 40px #ff69b4;
+      transform: translateZ(50px) scale(1.05);
+      border-color: #fff;
+    }
+
+    /* Music button styling */
+    .music-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(255, 20, 147, 0.8);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      color: white;
+      padding: 15px 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .music-button:hover {
+      background: rgba(255, 20, 147, 1);
+      box-shadow: 0 15px 40px rgba(255, 20, 147, 0.8);
+      transform: scale(1.05);
+    }
+
+    .music-button.playing {
+      animation: pulse-glow 0.6s infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+      }
+      50% {
+        box-shadow: 0 15px 50px rgba(255, 20, 147, 1);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 750px) {
+      .gallery-3d {
+        gap: 15px;
+        transform: rotateX(2deg);
+      }
+      .photo-card {
+        width: 160px;
+        height: 210px;
+      }
+      .title {
+        font-size: 3rem;
+      }
+      .music-button {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative elements: balloons and confetti generated by JS -->
+  <div class="decorations" id="decorationsContainer"></div>
+
+  <!-- Music Button -->
+  <button id="btnPlayMusic" class="music-button">
+    <i class="fa-solid fa-music"></i> Play Birthday Music
+  </button>
+  <audio id="birthdayAudio" src="hbd.mp3" preload="auto" loop></audio>
+
+  <div class="scene">
+    <div class="birthday-heading">
+      <h1 class="title">🎂 Happy Birthday! 🎉</h1>
+      <p class="subtitle">✨ Celebrate with your family ✨</p>
+    </div>
+
+    <!-- 3D Photo Gallery with sample birthday images (placeholders with thematic colors) -->
+    <div class="gallery-3d">
+      <!-- Card 1: Cake -->
+      <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\1.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+      <!-- Card 2: Balloons -->
+      <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\2.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+      <!-- Card 3: Gifts -->
+       <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\3.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+      <!-- Card 4: Party -->
+      <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\4.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\5.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\6.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\7.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\8.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\9.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\10.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\11.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\12.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\13.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\14.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\15.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\16.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\17.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\18.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\19.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\20.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\21.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\22.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\23.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\24.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\25.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\26.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+            <div class="photo-card" onclick="rotateCard(this)">
+        <img src="images\27.jpeg" 
+             alt="Birthday Cake" class="card-image">
+      </div>
+    </div>
+
+    <!-- Interactive surprise button with 3D effect -->
+    <button class="surprise-btn" id="surpriseButton">
+      <i class="fas fa-gift"></i> Click for a Surprise <i class="fas fa-star"></i>
+    </button>
+  </div>
+
+  <script>
+    (function() {
+      // ----- Create floating balloons and confetti dynamically -----
+      const decorationsContainer = document.getElementById('decorationsContainer');
+      
+      // Balloons with emojis and colors
+      const balloonEmojis = ['🎈', '🎈', '🎈', '🎉', '🎊', '✨', '💖'];
+      for (let i = 0; i < 15; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+        balloon.style.left = Math.random() * 100 + '%';
+        balloon.style.animationDuration = (Math.random() * 7 + 6) + 's';
+        balloon.style.animationDelay = Math.random() * 5 + 's';
+        balloon.style.fontSize = (Math.random() * 2.5 + 1.5) + 'rem';
+        decorationsContainer.appendChild(balloon);
+      }
+
+      // Confetti pieces
+      for (let i = 0; i < 40; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 65%)`;
+        confetti.style.width = (Math.random() * 10 + 5) + 'px';
+        confetti.style.height = (Math.random() * 10 + 5) + 'px';
+        confetti.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        confetti.style.animationDelay = Math.random() * 6 + 's';
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        decorationsContainer.appendChild(confetti);
+      }
+
+      // ----- 3D Card interaction: click to add extra rotation animation -----
+      window.rotateCard = function(cardElement) {
+        // Add a quick spin class for fun 3D feedback
+        cardElement.style.transition = 'transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
+        cardElement.style.transform = 'rotateY(25deg) rotateX(8deg) scale(1.1) translateZ(70px)';
+        
+        // Create a small sparkle effect
+        const sparkle = document.createElement('i');
+        sparkle.className = 'fas fa-star';
+        sparkle.style.position = 'absolute';
+        sparkle.style.color = '#FFD700';
+        sparkle.style.fontSize = '2rem';
+        sparkle.style.top = '20px';
+        sparkle.style.right = '20px';
+        sparkle.style.textShadow = '0 0 15px gold';
+        sparkle.style.pointerEvents = 'none';
+        sparkle.style.animation = 'titlePulse 0.5s ease-out';
+        cardElement.appendChild(sparkle);
+        
+        setTimeout(() => {
+          sparkle.remove();
+          // Reset to floating state with transition
+          cardElement.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s';
+          cardElement.style.transform = ''; // back to CSS defined state (floating)
+        }, 600);
+      };
+
+      // ----- Surprise Button: activates extra animations, confetti burst, message -----
+      const surpriseBtn = document.getElementById('surpriseButton');
+      surpriseBtn.addEventListener('click', function() {
+        // Burst of confetti from button position
+        createConfettiBurst();
+        
+        // Change heading text temporarily with 3D feel
+        const title = document.querySelector('.title');
+        const originalText = title.textContent;
+        title.textContent = '🎁 Wishing You Joy! 🎁';
+        title.style.transform = 'translateZ(60px) scale(1.1)';
+        title.style.transition = '0.5s';
+        
+        setTimeout(() => {
+          title.textContent = originalText;
+          title.style.transform = '';
+        }, 2000);
+        
+        // Add extra floating balloons temporarily
+        for (let i = 0; i < 8; i++) {
+          const extraBalloon = document.createElement('div');
+          extraBalloon.className = 'balloon';
+          extraBalloon.textContent = '🎈';
+          extraBalloon.style.left = Math.random() * 100 + '%';
+          extraBalloon.style.animationDuration = '4s';
+          extraBalloon.style.fontSize = '3rem';
+          extraBalloon.style.color = '#ff99cc';
+          decorationsContainer.appendChild(extraBalloon);
+          setTimeout(() => extraBalloon.remove(), 4000);
+        }
+        
+        // Alert with birthday message
+        setTimeout(() => {
+          alert('🎂✨ Have the most amazing birthday filled with love ✨🎂');
+        }, 300);
+      });
+
+      function createConfettiBurst() {
+        const container = document.getElementById('decorationsContainer');
+        for (let i = 0; i < 30; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti';
+          piece.style.left = '50%';
+          piece.style.top = '50%';
+          piece.style.position = 'absolute';
+          piece.style.backgroundColor = `hsl(${Math.random() * 360}, 90%, 65%)`;
+          piece.style.width = (Math.random() * 12 + 6) + 'px';
+          piece.style.height = (Math.random() * 12 + 6) + 'px';
+          piece.style.animation = 'none';
+          piece.style.transition = 'all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+          container.appendChild(piece);
+          
+          // Random end position
+          const endX = (Math.random() - 0.5) * 500;
+          const endY = (Math.random() - 0.5) * 500;
+          
+          requestAnimationFrame(() => {
+            piece.style.transform = `translate(${endX}px, ${endY}px) rotate(${Math.random() * 720}deg)`;
+            piece.style.opacity = '0';
+          });
+          
+          setTimeout(() => piece.remove(), 1300);
+        }
+      }
+
+      // Add subtle 3D tilt effect on mouse move for whole gallery (desktop enhancement)
+      const gallery = document.querySelector('.gallery-3d');
+      if (gallery) {
+        window.addEventListener('mousemove', (e) => {
+          const xAxis = (window.innerWidth / 2 - e.clientX) / 40;
+          const yAxis = (window.innerHeight / 2 - e.clientY) / 40;
+          gallery.style.transform = `rotateX(${5 + yAxis * 0.5}deg) rotateY(${xAxis * 0.5}deg)`;
+        });
+        
+        // Reset on mouse leave
+        gallery.addEventListener('mouseleave', () => {
+          gallery.style.transform = 'rotateX(5deg) rotateY(0deg)';
+        });
+      }
+
+      // Additional touch: auto sparkle on cards periodically
+      setInterval(() => {
+        const cards = document.querySelectorAll('.photo-card');
+        cards.forEach(card => {
+          if (Math.random() > 0.7) {
+            const spark = document.createElement('i');
+            spark.className = 'fas fa-star';
+            spark.style.position = 'absolute';
+            spark.style.color = '#FFD700';
+            spark.style.fontSize = '1.5rem';
+            spark.style.top = Math.random() * 60 + '%';
+            spark.style.left = Math.random() * 70 + '%';
+            spark.style.textShadow = '0 0 20px gold';
+            spark.style.pointerEvents = 'none';
+            spark.style.animation = 'titlePulse 0.8s ease-out';
+            card.appendChild(spark);
+            setTimeout(() => spark.remove(), 800);
+          }
+        });
+      }, 3000);
+
+      // ----- Birthday Music Button -----
+      const birthdayAudio = document.getElementById('birthdayAudio');
+      const btnPlayMusic = document.getElementById('btnPlayMusic');
+
+      btnPlayMusic.addEventListener('click', function () {
+        if (birthdayAudio.paused) {
+          birthdayAudio.play().catch(function () {
+            // ignored: browser autoplay restrictions may require user interaction
+          });
+          btnPlayMusic.classList.add('playing');
+          btnPlayMusic.innerHTML = '<i class="fa-solid fa-pause"></i> Pause Music';
+        } else {
+          birthdayAudio.pause();
+          btnPlayMusic.classList.remove('playing');
+          btnPlayMusic.innerHTML = '<i class="fa-solid fa-music"></i> Play Birthday Music';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
